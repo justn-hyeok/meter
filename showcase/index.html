@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meter · macOS 14+ / CLI / MCP</title>
+<meta name="description" content="Track AI coding quotas, resets and token usage from the macOS menu bar, CLI or MCP with Codex, Claude, Cursor and more.">
+<meta property="og:title" content="Meter">
+<meta property="og:description" content="Track AI coding quotas, resets and token usage from the macOS menu bar, CLI or MCP with Codex, Claude, Cursor and more.">
+<meta name="theme-color" content="#f7f9f5">
+<style>
+:root{--bg:#f7f9f5;--fg:#132d2e;--accent:#006952;--ink:#ffffff;--muted:#465955;--line:#bdcec7}
+*{box-sizing:border-box}
+html[lang=en] span[lang=ko],html[lang=ko] span[lang=en],[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header,footer{width:min(1180px,91%);margin:auto}
+header,footer,.row,.brand,.cmd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:22px 0;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-weight:750;letter-spacing:-.04em;font-size:20px;gap:8px}
+.brand b{font:700 26px monospace;color:var(--accent)}
+a{color:inherit;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+button,.cta{display:inline-flex;align-items:center;justify-content:center;line-height:1.25;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--line);padding:10px 15px;border-radius:9px;min-height:42px;text-decoration:none}
+button:hover,.cta:hover{border-color:currentColor}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+button[aria-pressed=true],.cta{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:5%;align-items:center;padding:clamp(44px,7vw,104px) 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(52px,5.45vw,84px);letter-spacing:-.069em;line-height:1.02;margin:22px 0;text-wrap:balance}
+html[lang=ko] h1{font-size:clamp(42px,4.7vw,68px);line-height:1.16}
+small,.mono,code{font:600 13px/1.5 ui-monospace,monospace}
+small{text-transform:uppercase;color:var(--accent);letter-spacing:.04em}
+p,.help,footer{color:var(--muted)}
+.hero p{font-size:19px;max-width:47ch;margin-bottom:30px}
+.demo{padding:clamp(15px,2.2vw,30px);border:1px solid var(--line);border-radius:22px;min-width:0}
+.demo .row{gap:7px}
+.demo button{font-size:13px;padding:8px 11px}
+.help{font-size:14px;margin-top:14px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-block:1px solid var(--line);padding:32px 0}
+article p{margin-top:10px}
+#install{margin:60px 0;max-width:950px}
+h2{font-size:36px;letter-spacing:-.05em;margin-bottom:10px}
+.cmd{border:1px solid var(--line);padding:16px 20px;border-radius:13px;margin:16px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;flex:1 1 75%;min-width:0}
+#feedback{color:var(--accent)}
+footer{border-top:1px solid var(--line);border-bottom:none;font-size:14px}
+.demo{background:linear-gradient(125deg,#c5efd9,#e4ebf8)}
+.menu{background:#ffffffcf;margin:18px 0 0;border-radius:13px;padding:14px;text-align:right;font-size:13px}
+.menu strong{float:left}
+.gauges{display:flex;gap:8px;margin:8px 0 16px}
+.gauges>div{flex:1;min-width:0;text-align:center;font-size:14px;font-weight:650;background:white;border-radius:16px;padding:20px 3px}
+.dial{width:90%;max-width:118px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--hue) var(--value),#e7eeef 0);margin:0 auto 12px;display:grid;place-items:center}
+.dial b{width:80%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:white;font-size:clamp(15px,2.1vw,29px);letter-spacing:-.045em}
+#summary{display:block;font-weight:600;margin:12px 0}
+.cta,button{border-radius:30px}
+@media(max-width:920px){.hero{grid-template-columns:1fr;gap:36px}.notes{grid-template-columns:1fr;gap:24px}.demo{width:100%;max-width:620px;justify-self:center}h1{font-size:clamp(42px,9vw,68px)}}
+@media(max-width:510px){header .brand{font-size:17px}header .row{gap:7px;font-size:14px}header button{padding:8px}.hero p{font-size:17px}}
+</style><link rel="canonical" href="https://justn-hyeok.github.io/meter/">
+<meta property="og:url" content="https://justn-hyeok.github.io/meter/">
+</head>
+<body>
+<header><div class="brand"><b aria-hidden="true">◔</b>Meter</div>
+<div class="row"><button id="language">한국어</button><a href="https://github.com/justn-hyeok/meter">GitHub ↗</a></div></header>
+<main>
+<section class="hero">
+<div><small>macOS 14+ / CLI / MCP</small><h1><span lang="en">How much room is left?</span><span lang="ko">이번 주 한도, 얼마나 남았지?</span></h1><p><span lang="en">See which AI plan is about to hit its limit. Open Meter from the menu bar or ask for the same account data in your terminal.</span><span lang="ko">어떤 AI 요금제가 한도에 가까운지 메뉴 막대에서 확인하세요. 터미널에서도 같은 계정의 사용량을 볼 수 있어요.</span></p>
+<div class="row"><a class="cta" href="#install"><span lang="en">Get started ↓</span><span lang="ko">시작하기 ↓</span></a><a href="https://github.com/justn-hyeok/meter#readme"><span lang="en">Read the docs</span><span lang="ko">문서 보기</span> ↗</a></div></div>
+<div class="demo"><small><span lang="en">Interactive preview · Sample data</span><span lang="ko">직접 체험 · 예시 데이터</span></small><div class="menu"><strong>◔ Meter</strong> ⌃⌥M &nbsp; 09:41</div><div class="gauges"><div><div class="dial" style="--hue:#00866c;--value:62%"><b>62%</b></div>Codex</div><div><div class="dial" style="--hue:#d35c1d;--value:87%"><b>87%</b></div>Claude</div></div><div class="row"><button id="session" aria-pressed="true"><span lang="en">Session</span><span lang="ko">세션</span></button><button id="week" aria-pressed="false"><span lang="en">Weekly</span><span lang="ko">주간</span></button></div><output id="summary"><span id="provider">Claude</span> · <span id="remain">13%</span> <span lang="en">left</span><span lang="ko">남음</span></output><div class="help"><span lang="en">Rings show usage. Switch windows to see which plan has less room.</span><span lang="ko">고리는 사용한 비율을 나타냅니다. 기간을 바꿔 남은 비율이 더 적은 요금제를 확인하세요.</span></div></div>
+</section>
+<section class="notes"><article><small>01 / <span lang="en">Menu bar</span><span lang="ko">메뉴 막대</span></small><p><span lang="en">Press ⌃⌥M to open the menu. Set alerts for individual windows or entire providers.</span><span lang="ko">⌃⌥M으로 메뉴를 열고 사용 구간별 또는 공급자별 알림을 정하세요.</span></p></article><article><small>02 / <span lang="en">Terminal</span><span lang="ko">터미널</span></small><p><span lang="en">Run <code>meter --short --show-reset</code> to read cached limits and resets. Old observations are marked stale.</span><span lang="ko"><code>meter --short --show-reset</code>으로 저장된 한도와 초기화 시점을 읽으세요. 오래된 기록은 stale로 표시됩니다.</span></p></article><article><small>03 / <span lang="en">On your Mac</span><span lang="ko">내 Mac에서</span></small><p><span lang="en">Meter contacts providers with your existing sign-ins or keys. Usage history stays on your Mac.</span><span lang="ko">Meter는 기존 로그인이나 키로 공급자에 직접 조회합니다. 사용 기록은 Mac에 저장돼요.</span></p></article></section>
+<section id="install"><h2><span lang="en">Get started</span><span lang="ko">시작하기</span></h2><p><span lang="en">Download the universal app from <a href="https://github.com/justn-hyeok/meter/releases/tag/v0.8.2">v0.8.2</a>. Verify the checksum and move Meter.app to Applications. The build is not notarized. Read the launch instructions before opening it.</span><span lang="ko"><a href="https://github.com/justn-hyeok/meter/releases/tag/v0.8.2">v0.8.2</a>에서 유니버설 앱을 내려받으세요. 체크섬을 확인하고 Meter.app을 응용 프로그램으로 옮기세요. Apple 공증을 받지 않은 빌드이므로 먼저 실행 안내를 읽어 주세요.</span></p>
+<a href="https://github.com/justn-hyeok/meter#install"><span lang="en">Full installation guide</span><span lang="ko">전체 설치 안내</span> ↗</a></section>
+</main><footer><span>Meter / MIT</span><a href="https://github.com/justn-hyeok/meter/issues">GitHub Issues ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const ko=()=>document.documentElement.lang==='ko';
+function language(k){
+ document.documentElement.lang=k?'ko':'en';
+ el('language').textContent=k?'English':'한국어';
+ if(el('feedback'))el('feedback').textContent='';
+}
+language(navigator.language.startsWith('ko'));
+el('language').onclick=()=>language(!ko());
+if(el('copy'))el('copy').onclick=async()=>{
+ const code=document.querySelector('code');
+ try{await navigator.clipboard.writeText(code.textContent);el('feedback').textContent=ko()?'복사했습니다.':'Copied.'}
+ catch{getSelection().selectAllChildren(code);el('feedback').textContent=ko()?'선택한 명령을 직접 복사하세요.':'Copy the selected command manually.'}
+};
+for(const id of ['session','week'])el(id).onclick=()=>{
+ const weekly=id==='week';
+ const values=weekly?[72,36]:[62,87];
+ document.querySelectorAll('.dial').forEach((d,i)=>{
+  d.style.setProperty('--value',values[i]+'%');
+  d.querySelector('b').textContent=values[i]+'%';
+ });
+ el('provider').textContent=weekly?'Codex':'Claude';
+ el('remain').textContent=(100-Math.max(...values))+'%';
+ for(const name of ['session','week'])el(name).setAttribute('aria-pressed',String(name===id));
+};
+</script></body></html>

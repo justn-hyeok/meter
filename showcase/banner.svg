@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Meter — AI usage in your menu bar.">
+  <rect width="1200" height="280" rx="24" fill="#172233"/>
+  <g stroke="#ffd583" fill="none">
+    <circle cx="1020" cy="140" r="178" opacity=".13"/><circle cx="1020" cy="140" r="150" opacity=".22"/>
+    <path transform="translate(920 90)" d="M0 95A100 100 0 0 1 200 95M100 95L152 30" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Helvetica,Arial,sans-serif">
+    <text x="60" y="139" font-size="82" font-weight="700" letter-spacing="-2" fill="white">Meter</text>
+    <text x="64" y="204" font-size="35" fill="#ffd583">AI usage in your menu bar.</text>
+  </g>
+</svg>

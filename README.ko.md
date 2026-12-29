@@ -1,4 +1,8 @@
+[![Meter — AI usage in your menu bar.](showcase/banner.svg)](https://justn-hyeok.github.io/meter/)
+
 # Meter
+
+**⌃⌥M으로 한도에 가장 가까운 구간을 확인하세요.** · [직접 체험하기](https://justn-hyeok.github.io/meter/)
 
 [English](README.md)
 

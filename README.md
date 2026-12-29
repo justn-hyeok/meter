@@ -1,4 +1,8 @@
+[![Meter — AI usage in your menu bar.](showcase/banner.svg)](https://justn-hyeok.github.io/meter/)
+
 # Meter
+
+**Check your busiest usage window with ⌃⌥M.** · [Interactive tour](https://justn-hyeok.github.io/meter/)
 
 [한국어](README.ko.md)
 
