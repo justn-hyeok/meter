@@ -128,10 +128,15 @@ public enum CustomProviderKind: Sendable, Equatable {
     /// The host decides: a user's base URL names the service even when its path differs.
     public static func detect(baseURL: String) -> Self {
         let host = URL(string: baseURL)?.host()?.lowercased() ?? ""
-        if host.contains("moonshot") { return .moonshot }
-        if host.contains("siliconflow") { return .siliconFlow }
-        if host.contains("deepseek") { return .deepSeek }
-        if host.contains("openrouter") { return .openRouter }
+        // Whole domains only: a recognised kind may send the key to that service's own host, so
+        // a gateway that merely has "deepseek" in its name must stay generic.
+        func isUnder(_ domains: String...) -> Bool {
+            domains.contains { host == $0 || host.hasSuffix(".\($0)") }
+        }
+        if isUnder("moonshot.ai", "moonshot.cn") { return .moonshot }
+        if isUnder("siliconflow.cn", "siliconflow.com") { return .siliconFlow }
+        if isUnder("deepseek.com") { return .deepSeek }
+        if isUnder("openrouter.ai") { return .openRouter }
         return .generic
     }
 

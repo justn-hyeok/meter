@@ -34,6 +34,23 @@ private final class SentRequests: @unchecked Sendable {
         == "Unknown API: the tile will show whether the key works.")
 }
 
+@Test(arguments: ["https://deepseek.example.com/v1", "https://openrouter-proxy.example.com/v1"])
+func aGatewayNamedAfterAServiceKeepsItsKeyOnItsOwnHost(baseURL: String) async throws {
+    let requests = SentRequests()
+    let provider = CustomUsageProvider(
+        store: .forTests,
+        account: Account(.custom, name: "gateway"),
+        baseURL: URL(string: baseURL)!,
+        send: { request in
+            requests.record(request.url!)
+            return (Data(#"{"data":[]}"#.utf8), response(200, url: request.url!))
+        }
+    )
+
+    _ = await provider.fetch()
+    #expect(requests.recorded.map(\.absoluteString) == ["\(baseURL)/models"])
+}
+
 @Test func readsAMoonshotBalance() throws {
     let data = Data(#"{"data":{"available_balance":42.1,"voucher_balance":0,"cash_balance":42.1}}"#.utf8)
     let snapshot = try CustomUsageParser.moonshot(data)
